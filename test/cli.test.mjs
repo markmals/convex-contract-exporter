@@ -197,7 +197,8 @@ describe("export", () => {
 
     const contract = JSON.parse(text);
     assert.equal(contract.formatVersion, 1);
-    assert.equal(contract.provenance.exporterVersion, "0.1.0");
+    const { version } = JSON.parse(fs.readFileSync(path.join(repository, "package.json"), "utf8"));
+    assert.equal(contract.provenance.exporterVersion, version);
     assert.equal(contract.provenance.convexVersion, "1.50.0");
     assert.equal(contract.provenance.typescriptVersion, "5.9.3");
     assert.match(contract.provenance.sourceHash, /^[0-9a-f]{64}$/);

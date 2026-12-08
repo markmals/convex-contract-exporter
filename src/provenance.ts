@@ -5,7 +5,8 @@ import type ts from "typescript";
 import { canonicalJSON, compareText } from "./canonical.js";
 import type { ExportOptions } from "./contract.js";
 
-export const EXPORTER_VERSION = "0.1.0";
+const manifest = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
+export const EXPORTER_VERSION = manifest.version;
 
 /** Synthetic module the exporter compiles beside the project configuration. */
 export const PROBE_FILE_NAME = ".convex-contract-probe.ts";

@@ -3,7 +3,7 @@ import { aliasTypes, discover, endpointSource, PROBE_IMPORTS, propertyType } fro
 import { compareText } from "./canonical.js";
 import type { Contract, ExportOptions, Shape } from "./contract.js";
 import { CONVEX_VERSION, loadProject, TYPESCRIPT_VERSION } from "./project.js";
-import { sourceHash } from "./provenance.js";
+import { EXPORTER_VERSION, sourceHash } from "./provenance.js";
 import { Shapes } from "./shapes.js";
 
 export type { Contract, ContractFunction, ExportOptions, Field, Shape } from "./contract.js";
@@ -53,7 +53,7 @@ export async function exportContract(options: ExportOptions): Promise<Contract> 
   return {
     formatVersion: 1,
     provenance: {
-      exporterVersion: "0.1.0",
+      exporterVersion: EXPORTER_VERSION,
       convexVersion: CONVEX_VERSION,
       typescriptVersion: TYPESCRIPT_VERSION,
       sourceHash: sourceHash(program, project.root, { ...options, project: project.project, root: project.root }, project.configFiles),
