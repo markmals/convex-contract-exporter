@@ -1,7 +1,8 @@
 {
-  "name": "@markmals/convex-contract-exporter",
+  "name": "convex-contract-exporter",
   "version": "0.1.0",
   "description": "Source-semantic Convex contracts for non-TypeScript clients",
+  "keywords": ["convex", "contract", "codegen", "typescript", "swift"],
   "author": "Mark Malstrom",
   "license": "MIT",
   "homepage": "https://github.com/markmals/convex-contract-exporter#readme",
@@ -19,7 +20,8 @@
     "fixture:backend:up": "node scripts/local-backend.mjs up",
     "fixture:backend:down": "node scripts/local-backend.mjs down",
     "fixture:backend:token": "node scripts/local-backend.mjs token",
-    "prepare": "npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build && npm test && npm run fixture:check"
   },
   "dependencies": { "typescript": "5.9.3" },
   "devDependencies": { "@types/node": "22.19.1", "convex": "1.50.0" },

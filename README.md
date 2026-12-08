@@ -19,13 +19,13 @@ TypeScript is a regular dependency of the exporter, which compiles your backend 
 
 ## Installation
 
-Add the exporter to the backend repository as a development dependency, pinned to a commit:
+Add the exporter to the backend repository as a development dependency, pinned to an exact version:
 
 ```sh
-npm install --save-dev "git+https://github.com/markmals/convex-contract-exporter.git#<commit>"
+npm install --save-dev --save-exact convex-contract-exporter
 ```
 
-Replace `<commit>` with a full commit SHA from this repository. The package is distributed from public GitHub over HTTPS without authentication; it is not published to the npm registry. For Git dependencies with a `prepare` script, npm installs the package's own dependencies and runs `prepare`, which builds `dist/`. The backend itself must depend on `convex` 1.50.0, which is a peer dependency of the exporter.
+The backend itself must depend on `convex` 1.50.0, which is a peer dependency of the exporter.
 
 ## Usage
 
@@ -161,4 +161,4 @@ The launcher generates the instance secret, admin key, and RSA signing key under
 
 ## License
 
-Project-owned code is available under the [MIT License](LICENSE), copyright 2026 Mark Malstrom. Dependencies retain their own licenses.
+MIT. See [LICENSE](LICENSE).
