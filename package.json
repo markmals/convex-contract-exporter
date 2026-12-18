@@ -13,7 +13,7 @@
   "files": ["dist", "README.md", "LICENSE"],
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "tsrs -p tsconfig.json",
     "test": "node --test --test-concurrency=1 test/*.test.mjs",
     "fixture:export": "node dist/cli.js --project fixtures/backend/convex/tsconfig.json --output fixtures/backend/contract.json",
     "fixture:check": "npm run fixture:export -- --check",
@@ -24,7 +24,7 @@
     "prepublishOnly": "npm run build && npm test && npm run fixture:check"
   },
   "dependencies": { "typescript": "5.9.3" },
-  "devDependencies": { "@types/node": "22.19.1", "convex": "1.50.0" },
+  "devDependencies": { "@types/node": "22.19.1", "convex": "1.50.0", "tsrs": "7.1.0-rc.5" },
   "peerDependencies": { "convex": "1.50.0" },
   "repository": { "type": "git", "url": "git+https://github.com/markmals/convex-contract-exporter.git" }
 }
