@@ -1899,7 +1899,7 @@
   "provenance": {
     "convexVersion": "1.50.0",
     "exporterVersion": "0.1.0",
-    "sourceHash": "6670422d87f98ea1703bd4165f05fb28813b5cf1da71d2c8092738633d8e487a",
+    "sourceHash": "059a733b8e2d37f7b0f337e84770e736484d26ff982a3f052c6b8a2a37e794be",
     "typescriptVersion": "5.9.3"
   },
   "tables": [

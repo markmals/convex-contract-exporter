@@ -130,11 +130,13 @@ The hash ignores byte-order marks and line-ending differences. It does not cover
 
 ```sh
 npm install                # also builds dist/ through the prepare script
-npm run build              # compile src/ to dist/
+npm run build              # type-check src/ and compile it to dist/ with tsrs
 npm test                   # run test/*.test.mjs against the built dist/
 npm run fixture:export     # export fixtures/backend to fixtures/backend/contract.json
 npm run fixture:check      # check fixtures/backend/contract.json for drift
 ```
+
+The build uses [tsrs](https://github.com/oxc-project/tsrs), the Rust port of TypeScript 7.1. The exporter still compiles backends at run time with its pinned TypeScript 5.9.3 compiler API.
 
 `npm test` does not build first, so run `npm run build` after changing `src/`. The CLI tests create isolated temporary repositories, link this package's `node_modules` so that `convex` resolves to the installed 1.50.0, generate their `_generated` files with the installed Convex code generation templates, and run the built `dist/cli.js`.
 
